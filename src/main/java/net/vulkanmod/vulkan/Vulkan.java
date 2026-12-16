@@ -167,6 +167,7 @@ public class Vulkan {
             allocatorCreateInfo.pVulkanFunctions(vulkanFunctions);
             allocatorCreateInfo.instance(Instance.instance);
             allocatorCreateInfo.vulkanApiVersion(VK_API_VERSION_1_2);
+            allocatorCreateInfo.preferredLargeHeapBlockSize(32 * 1024 * 1024);
 
             PointerBuffer pAllocator = stack.pointers(VK_NULL_HANDLE);
 
