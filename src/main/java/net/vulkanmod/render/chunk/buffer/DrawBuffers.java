@@ -191,9 +191,9 @@ public class DrawBuffers {
         this.allocated = true;
 
         int initialSize = switch (renderType) {
-            case SOLID -> 100000;
-            case CUTOUT -> 250000;
-            case TRANSLUCENT, TRIPWIRE -> 60000;
+            case SOLID -> 50000;
+            case CUTOUT -> 100000;
+            case TRANSLUCENT, TRIPWIRE -> 25000;
         };
 
         return this.vertexBuffers.computeIfAbsent(
