@@ -21,7 +21,7 @@ public class StagingBuffers {
             }
         }
         else {
-            for (int i = 0; i < frames + 1; i++) {
+            for (int i = 0; i < frames; i++) {
                 availableBuffers.push(new StagingBuffer());
             }
         }
@@ -54,7 +54,11 @@ public class StagingBuffers {
         var usedBuffers = usedBuffersByFrame[frame];
         for (StagingBuffer buffer : usedBuffers) {
             buffer.reset();
-            availableBuffers.push(buffer);
+            if (availableBuffers.size() < 2) {
+                availableBuffers.push(buffer);
+            } else {
+                buffer.scheduleFree();
+            }
         }
 
         usedBuffers.clear();
