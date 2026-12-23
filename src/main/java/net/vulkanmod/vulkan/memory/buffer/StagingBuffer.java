@@ -14,7 +14,7 @@ import static org.lwjgl.system.libc.LibCString.nmemcpy;
 import static org.lwjgl.vulkan.VK10.*;
 
 public class StagingBuffer extends Buffer {
-    private static final long DEFAULT_SIZE = 32 * 1024 * 1024;
+    private static final long DEFAULT_SIZE = 16 * 1024 * 1024;
 
     public StagingBuffer() {
         this(DEFAULT_SIZE);
